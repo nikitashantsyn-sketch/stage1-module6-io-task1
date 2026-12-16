@@ -1,7 +1,7 @@
 package com.epam.mjc.io;
 
 import java.io.*;
-import java.util.Arrays;
+import java.util.logging.Logger;
 
 
 public class FileReader {
@@ -9,21 +9,21 @@ public class FileReader {
     public Profile getDataFromFile(File file) {
         StringBuilder data = new StringBuilder();
         try(FileInputStream stream  = new FileInputStream(file)){
-            String s = "";
+            StringBuilder s = new StringBuilder();
             int c;
             while ((c = stream.read() )!= -1){
-                s += ((char) c);
-                if(s.equals("Name: ") || s.equals("Age: ") ||s.equals("Email: ") ||s.equals("Phone: ")){
-                    s="";
+                s.append((char) c);
+                if(s.toString().equals("Name: ") || s.toString().equals("Age: ") || s.toString().equals("Email: ") || s.toString().equals("Phone: ")){
+                    s = new StringBuilder();
                 }
-                if(s.contains(System.lineSeparator())){
+                if(s.toString().contains(System.lineSeparator())){
                     data.append(s);
-                    s = "";
+                    s = new StringBuilder();
                 }
             }
         }
         catch(Exception e){
-            System.err.println(e.getMessage());
+           throw new RuntimeException(e.toString());
         }
         Profile profile = new Profile();
         String[] raws = data.toString().split(System.lineSeparator());
