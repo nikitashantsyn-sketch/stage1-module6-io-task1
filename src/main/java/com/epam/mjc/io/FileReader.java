@@ -1,6 +1,7 @@
 package com.epam.mjc.io;
 
 import java.io.*;
+import java.util.Arrays;
 
 
 public class FileReader {
@@ -26,11 +27,13 @@ public class FileReader {
         }
 
         String[] raws = data.toString().split("\r\n");
+        System.out.println(Arrays.toString(raws));
         Profile profile = new Profile();
         profile.setName(raws[0]);
         profile.setAge(Integer.valueOf(raws[1]));
         profile.setEmail(raws[2]);
         profile.setPhone(Long.valueOf(raws[3]));
+        System.out.println(profile);
         return profile;
     }
 }
