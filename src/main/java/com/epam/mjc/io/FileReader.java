@@ -23,20 +23,14 @@ public class FileReader {
             }
         }
         catch(Exception e){
-
+            System.err.println(e.getMessage());
         }
         Profile profile = new Profile();
-        try {
-            String[] raws = data.toString().split(System.lineSeparator());
-            profile.setName(raws[0]);
-            profile.setAge(Integer.valueOf(raws[1]));
-            profile.setEmail(raws[2]);
-            profile.setPhone(Long.valueOf(raws[3]));
-        }
-        catch (Exception e){
-            return profile;
-        }
-
+        String[] raws = data.toString().split(System.lineSeparator());
+        profile.setName(raws[0]);
+        profile.setAge(Integer.valueOf(raws[1]));
+        profile.setEmail(raws[2]);
+        profile.setPhone(Long.valueOf(raws[3]));
         return profile;
     }
 }
