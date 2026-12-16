@@ -25,15 +25,18 @@ public class FileReader {
         catch(Exception e){
 
         }
-        System.out.println(data);
-        String[] raws = data.toString().split(System.lineSeparator());
-        System.out.println(Arrays.toString(raws));
         Profile profile = new Profile();
-        profile.setName(raws[0]);
-        profile.setAge(Integer.valueOf(raws[1]));
-        profile.setEmail(raws[2]);
-        profile.setPhone(Long.valueOf(raws[3]));
-        System.out.println(profile);
+        try {
+            String[] raws = data.toString().split(System.lineSeparator());
+            profile.setName(raws[0]);
+            profile.setAge(Integer.valueOf(raws[1]));
+            profile.setEmail(raws[2]);
+            profile.setPhone(Long.valueOf(raws[3]));
+        }
+        catch (Exception e){
+            return new Profile();
+        }
+
         return profile;
     }
 }
