@@ -34,7 +34,7 @@ public class FileReader {
             profile.setPhone(Long.valueOf(raws[3]));
         }
         catch (Exception e){
-            return new Profile();
+            return profile;
         }
 
         return profile;
