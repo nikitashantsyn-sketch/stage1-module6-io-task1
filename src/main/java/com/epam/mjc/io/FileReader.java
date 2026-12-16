@@ -25,8 +25,8 @@ public class FileReader {
         catch(Exception e){
 
         }
-
-        String[] raws = data.toString().split("\r\n");
+        System.out.println(data);
+        String[] raws = data.toString().split(System.lineSeparator());
         System.out.println(Arrays.toString(raws));
         Profile profile = new Profile();
         profile.setName(raws[0]);
