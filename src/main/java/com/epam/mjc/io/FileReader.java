@@ -16,7 +16,7 @@ public class FileReader {
                 if(s.equals("Name: ") || s.equals("Age: ") ||s.equals("Email: ") ||s.equals("Phone: ")){
                     s="";
                 }
-                if(s.contains("\r\n")){
+                if(s.contains(System.lineSeparator())){
                     data.append(s);
                     s = "";
                 }
